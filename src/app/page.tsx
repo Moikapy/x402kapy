@@ -145,13 +145,19 @@ export default function Home() {
 
 // app/api/premium/route.ts
 import { withX402 } from "@x402/next";
-import { kapyRouteConfig } from "x402kapy";
+import { x402ResourceServer, FacilitatorClient } from "@x402/core";
+import { ExactEvmScheme } from "@x402/evm";
+import { kapyRoute, kapySchemes, BASE_MAINNET } from "x402kapy";
 
-export const GET = withX402(handler, kapyRouteConfig({
-  price: "1",         // 1 KAPY
-  payTo: "0xc406fFf2Ce8b5dce517d03cd3531960eb2F6110d",
-  tokens: ["kapy", "usdc"],
-}), server);`}
+const facilitator = new FacilitatorClient({ url: "https://facilitator.x402.org" });
+const server = new x402ResourceServer(facilitator)
+  .register(...kapySchemes(new ExactEvmScheme()));
+
+export const GET = withX402(handler, kapyRoute({
+    price: "1",         // 1 KAPY or 1 USDC
+    tokens: "both",
+  }), server);`
+}
             </pre>
           </CardContent>
         </Card>
