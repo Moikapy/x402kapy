@@ -10,8 +10,8 @@ async function getServices(searchParams: URLSearchParams) {
       { cache: "no-store" }
     );
     if (!res.ok) return [];
-    const data = await res.json();
-    return data.services ?? [];
+    const data = (await res.json()) as Record<string, any>;
+    return (data.services ?? []) as any[];
   } catch {
     return [];
   }

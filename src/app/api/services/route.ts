@@ -3,6 +3,7 @@ import { getDb } from "@/db";
 import { services } from "@/db/schema";
 import { eq, like, desc, and, or } from "drizzle-orm";
 import { generateId } from "@/lib/utils";
+import type { NewService } from "@/db/schema";
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
     const {
       name,
       description,
@@ -93,29 +94,28 @@ export async function POST(request: NextRequest) {
     const db = getDb(ctx.env.DB);
 
     const id = generateId();
-    const now = new Date().toISOString();
 
-    await db.insert(services).values({
+    const newService: NewService = {
       id,
-      name,
-      description,
-      endpoint,
-      method,
-      category,
-      mimeType,
-      payTo,
-      network,
-      kapyPrice: kapyPrice ?? null,
-      usdcPrice: usdcPrice ?? null,
-      acceptsTokens,
-      homepage: homepage ?? null,
-      author: author ?? null,
-      authorAddress: authorAddress ?? null,
-      tags: tags ?? null,
+      name: name as string,
+      description: description as string,
+      endpoint: endpoint as string,
+      method: method as string,
+      category: category as string,
+      mimeType: mimeType as string,
+      payTo: payTo as string,
+      network: network as string,
+      kapyPrice: (kapyPrice as string) ?? undefined,
+      usdcPrice: (usdcPrice as string) ?? undefined,
+      acceptsTokens: acceptsTokens as string,
+      homepage: (homepage as string) ?? undefined,
+      author: (author as string) ?? undefined,
+      authorAddress: (authorAddress as string) ?? undefined,
+      tags: (tags as string) ?? undefined,
       status: "active",
-      createdAt: now,
-      updatedAt: now,
-    });
+    };
+
+    await db.insert(services).values(newService);
 
     return NextResponse.json({ id, status: "created" }, { status: 201 });
   } catch (err) {

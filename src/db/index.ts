@@ -1,6 +1,8 @@
+/// <reference types="@cloudflare/workers-types" />
 import { drizzle } from "drizzle-orm/d1";
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
 import * as schema from "./schema";
+
+type D1Database = import("@cloudflare/workers-types").D1Database;
 
 export function getDb(d1: D1Database) {
   return drizzle(d1, { schema });

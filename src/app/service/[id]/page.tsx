@@ -5,7 +5,7 @@ async function getService(id: string) {
       : "http://localhost:3000";
     const res = await fetch(`${base}/api/services/${id}`, { cache: "no-store" });
     if (!res.ok) return null;
-    const data = await res.json();
+    const data = (await res.json()) as Record<string, any>;
     return data.service ?? null;
   } catch {
     return null;

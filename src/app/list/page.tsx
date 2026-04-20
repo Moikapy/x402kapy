@@ -40,7 +40,7 @@ export default function ListPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { id?: string; error?: string };
       setResult(data);
     } catch (err) {
       setResult({ error: "Request failed" });

@@ -38,7 +38,7 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
     const { getCloudflareContext } = require("@opennextjs/cloudflare");
     const ctx = getCloudflareContext();
     const db = getDb(ctx.env.DB);
