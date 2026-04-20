@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -9,134 +8,151 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
-      {/* Hero */}
-      <section className="mb-20 text-center">
-        <div className="mb-6 text-6xl">🐉</div>
-        <h1 className="mb-4 text-5xl font-black tracking-tight">
+    <div className="mx-auto max-w-6xl px-6">
+      {/* Hero — Parallel style: clean, two-tone, monospace labels */}
+      <section className="py-[var(--space-120)]">
+        <p className="mb-4 font-mono text-xs text-[var(--kapy-gold)]">
+          x402 payment protocol
+        </p>
+        <h1 className="mb-6 text-5xl font-bold tracking-tight">
           <span className="text-[var(--kapy-gold)]">x402</span>kapy
         </h1>
-        <p className="mx-auto mb-8 max-w-xl text-lg text-muted-foreground">
-          The marketplace for x402-powered APIs. List your services. Pay with{" "}
-          <span className="font-semibold text-[var(--kapy-gold)]">$KAPY</span>{" "}
+        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+          The marketplace for x402-powered APIs. Pay with{" "}
+          <span className="font-mono font-medium text-[var(--kapy-gold)]">$KAPY</span>{" "}
           or{" "}
-          <span className="font-semibold text-[var(--kapy-blue)]">USDC</span>{" "}
+          <span className="font-mono font-medium text-[var(--kapy-blue)]">USDC</span>{" "}
           on Base. No accounts. No API keys. Just HTTP 402.
         </p>
-        <div className="flex justify-center gap-4">
-          <Link href="/explore" className={cn(buttonVariants({ size: "lg" }))}>
+        <div className="mt-8 flex gap-3">
+          <Link
+            href="/explore"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "font-mono text-xs uppercase"
+            )}
+          >
             Explore Services →
           </Link>
           <Link
             href="/list"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "border-[var(--kapy-gold)] text-[var(--kapy-gold)] hover:bg-[var(--kapy-gold)]/10")}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "font-mono text-xs uppercase border-[var(--kapy-gold)]/40 text-[var(--kapy-gold)] hover:bg-[var(--kapy-gold)]/10 hover:text-[var(--kapy-gold)]"
+            )}
           >
-            List Your Service
+            List Service
           </Link>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mb-20">
-        <h2 className="mb-8 text-center text-2xl font-bold">How It Works</h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          <Card>
-            <CardHeader>
-              <div className="mb-2 text-3xl">📮</div>
-              <CardTitle>List Your API</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Register your x402-protected endpoint. Set your price in KAPY,
-                USDC, or both. It appears in the directory instantly.
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <div className="mb-2 text-3xl">🔍</div>
-              <CardTitle>Get Discovered</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Developers and AI agents find your service via our Bazaar-compatible{" "}
-                <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-primary">
-                  /discover
-                </code>{" "}
-                endpoint.
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <div className="mb-2 text-3xl">💰</div>
-              <CardTitle>Get Paid</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Buyers hit your endpoint, get a 402, pay with KAPY or USDC via
-                Permit2/EIP-3009, and get the response. Gasless. Frictionless.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Tokens */}
-      <section className="mb-20">
-        <h2 className="mb-8 text-center text-2xl font-bold">Supported Tokens</h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card className="border-[var(--kapy-gold)]/40">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">🪙</span>
-                <CardTitle className="text-[var(--kapy-gold)]">$KAPY</CardTitle>
-              </div>
-              <CardDescription>
-                The native token of the x402kapy ecosystem. Flaunch.gg meme coin on Base.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-1 font-mono text-xs text-muted-foreground">
-              <p><span className="text-foreground">Address:</span> 0xb092...b1CA</p>
-              <p><span className="text-foreground">Decimals:</span> 18</p>
-              <p><span className="text-foreground">Transfer:</span> Permit2</p>
-            </CardContent>
-          </Card>
-          <Card className="border-[var(--kapy-blue)]/40">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">💵</span>
-                <CardTitle className="text-[var(--kapy-blue)]">USDC</CardTitle>
-              </div>
-              <CardDescription>
-                Stablecoin standard on Base. Perfect for dollar-denominated API pricing via EIP-3009.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-1 font-mono text-xs text-muted-foreground">
-              <p><span className="text-foreground">Address:</span> 0x8335...2913</p>
-              <p><span className="text-foreground">Decimals:</span> 6</p>
-              <p><span className="text-foreground">Transfer:</span> EIP-3009</p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Quick Start */}
-      <section>
-        <h2 className="mb-8 text-center text-2xl font-bold">Quick Start</h2>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="mb-3 text-sm text-muted-foreground">
-              Install the SDK and protect your API with KAPY payments in 3 lines:
+      {/* How it works — Parallel style: numbered steps, monospace labels */}
+      <section className="border-t border-border py-[var(--space-80)]">
+        <p className="mb-6 font-mono text-xs text-muted-foreground">How it works</p>
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <p className="mb-2 font-mono text-[11px] text-[var(--kapy-gold)]">01 / List</p>
+            <h3 className="mb-2 text-base font-medium">Register your endpoint</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Set your price in KAPY, USDC, or both. Appears in the directory instantly.
             </p>
-            <pre className="overflow-x-auto rounded-lg bg-black p-4 text-sm text-[var(--kapy-green)]">
+          </div>
+          <div>
+            <p className="mb-2 font-mono text-[11px] text-[var(--kapy-gold)]">02 / Discover</p>
+            <h3 className="mb-2 text-base font-medium">Get found by agents</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              AI agents and developers find your service via our Bazaar-compatible{" "}
+              <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-primary">
+                /discover
+              </code>{" "}
+              endpoint.
+            </p>
+          </div>
+          <div>
+            <p className="mb-2 font-mono text-[11px] text-[var(--kapy-gold)]">03 / Get paid</p>
+            <h3 className="mb-2 text-base font-medium">Gasless. Frictionless.</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Buyer hits endpoint → 402 → pays via Permit2/EIP-3009 → gets response. No gas, no signup.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Tokens — Parallel style: data cards with monospace details */}
+      <section className="border-t border-border py-[var(--space-80)]">
+        <p className="mb-6 font-mono text-xs text-muted-foreground">Supported tokens</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card className="border-[var(--kapy-gold)]/20">
+            <CardHeader className="pb-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">🪙</span>
+                <CardTitle className="font-mono text-base text-[var(--kapy-gold)]">$KAPY</CardTitle>
+              </div>
+              <CardDescription>
+                Flaunch.gg meme coin on Base. The x402kapy native token.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-1 font-mono text-[11px] text-muted-foreground">
+              <div className="flex justify-between border-b border-border/50 py-1">
+                <span>address</span>
+                <span className="text-foreground">0xb092...b1CA</span>
+              </div>
+              <div className="flex justify-between border-b border-border/50 py-1">
+                <span>decimals</span>
+                <span className="text-foreground">18</span>
+              </div>
+              <div className="flex justify-between py-1">
+                <span>transfer</span>
+                <span className="text-foreground">Permit2</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-[var(--kapy-blue)]/20">
+            <CardHeader className="pb-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">💵</span>
+                <CardTitle className="font-mono text-base text-[var(--kapy-blue)]">USDC</CardTitle>
+              </div>
+              <CardDescription>
+                Stablecoin on Base. Dollar-denominated pricing via EIP-3009.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-1 font-mono text-[11px] text-muted-foreground">
+              <div className="flex justify-between border-b border-border/50 py-1">
+                <span>address</span>
+                <span className="text-foreground">0x8335...2913</span>
+              </div>
+              <div className="flex justify-between border-b border-border/50 py-1">
+                <span>decimals</span>
+                <span className="text-foreground">6</span>
+              </div>
+              <div className="flex justify-between py-1">
+                <span>transfer</span>
+                <span className="text-foreground">EIP-3009</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Quick Start — Parallel style: monospace code block */}
+      <section className="border-t border-border py-[var(--space-80)]">
+        <p className="mb-6 font-mono text-xs text-muted-foreground">Quick start</p>
+        <Card>
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2">
+              <span className="font-mono text-[11px] text-muted-foreground">terminal</span>
+            </div>
+            <pre className="overflow-x-auto bg-black/50 p-4 font-mono text-xs text-[var(--kapy-green)]">
 {`npm install x402kapy @x402/next @x402/core @x402/evm
 
-// Your API route (Next.js)
+// app/api/premium/route.ts
 import { withX402 } from "@x402/next";
 import { kapyRouteConfig } from "x402kapy";
 

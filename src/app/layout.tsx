@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "x402kapy — KAPY-Powered API Marketplace",
@@ -20,53 +21,60 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <nav className="border-b border-border px-6 py-4">
-          <div className="mx-auto flex max-w-6xl items-center justify-between">
-            <a href="/" className="flex items-center gap-2 no-underline">
-              <span className="text-2xl">🐉</span>
-              <span className="text-lg font-bold text-[var(--kapy-gold)]">
+        {/* Nav — Parallel style: sticky, minimal, monospace accent */}
+        <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+            <Link href="/" className="flex items-center gap-2 no-underline">
+              <span className="text-lg">🐉</span>
+              <span className="font-mono text-sm font-bold tracking-tight text-[var(--kapy-gold)]">
                 x402kapy
               </span>
-            </a>
-            <div className="flex items-center gap-4">
-              <a
+            </Link>
+            <nav className="flex items-center gap-1">
+              <Link
                 href="/explore"
-                className="text-sm text-muted-foreground no-underline hover:text-foreground"
+                className="px-3 py-1.5 font-mono text-xs text-muted-foreground no-underline hover:text-foreground transition-colors"
               >
                 Explore
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/list"
-                className="text-sm text-muted-foreground no-underline hover:text-foreground"
+                className="px-3 py-1.5 font-mono text-xs text-muted-foreground no-underline hover:text-foreground transition-colors"
               >
-                List Service
-              </a>
+                List
+              </Link>
               <a
                 href="/api/x402/discover"
-                className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground no-underline hover:bg-primary/90"
+                className="ml-2 inline-flex items-center rounded border border-border px-3 py-1 font-mono text-[11px] text-muted-foreground no-underline hover:border-[var(--kapy-gold)] hover:text-[var(--kapy-gold)] transition-colors"
               >
                 /discover
               </a>
-            </div>
+            </nav>
           </div>
-        </nav>
+        </header>
+
         <main>{children}</main>
-        <footer className="border-t border-border px-6 py-8 text-center text-xs text-muted-foreground">
-          <p>
-            x402kapy — powered by{" "}
-            <a href="https://x402.org" target="_blank" className="text-primary">
-              x402 protocol
-            </a>{" "}
-            &{" "}
-            <a
-              href="https://basescan.org/token/0xb09220649657DC919d643060DcA998511B4cb1CA"
-              target="_blank"
-              className="text-[var(--kapy-gold)]"
-            >
-              $KAPY
-            </a>{" "}
-            on Base
-          </p>
+
+        {/* Footer — Parallel style: minimal, monospace */}
+        <footer className="border-t border-border px-6 py-8">
+          <div className="mx-auto flex max-w-6xl items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <p>x402kapy</p>
+            <p>
+              powered by{" "}
+              <a href="https://x402.org" target="_blank" className="text-[var(--kapy-gold)]">
+                x402
+              </a>{" "}
+              &{" "}
+              <a
+                href="https://basescan.org/token/0xb09220649657DC919d643060DcA998511B4cb1CA"
+                target="_blank"
+                className="text-[var(--kapy-gold)]"
+              >
+                $KAPY
+              </a>{" "}
+              on Base
+            </p>
+          </div>
         </footer>
       </body>
     </html>
