@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CATEGORIES } from "@/lib/tokens";
+import { CATEGORIES } from "x402kapy";
 
 export default function ListPage() {
   const [submitting, setSubmitting] = useState(false);
