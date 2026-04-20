@@ -1,0 +1,14 @@
+name = "x402kapy"
+main = ".open-next/worker.js"
+compatibility_date = "2026-04-08"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "x402kapy-db"
+database_id = "placeholder-create-with-wrangler-d1-create"
+migrations_dir = "drizzle"

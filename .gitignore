@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.local/
+.env
+.env.local
+.env*.local
+*.db

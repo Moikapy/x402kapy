@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --kapy-gold: #f5a623;
+  --kapy-dark: #0d0d0d;
+  --kapy-card: #161616;
+  --kapy-border: #2a2a2a;
+  --kapy-muted: #888;
+  --kapy-text: #e8e8e8;
+  --kapy-accent: #c406ff;
+  --kapy-green: #22c55e;
+  --kapy-blue: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--kapy-dark);
+  color: var(--kapy-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--kapy-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
