@@ -10,5 +10,5 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "x402kapy-db"
-database_id = "placeholder-create-with-wrangler-d1-create"
+database_id = "ea2f8886-1c8a-41b2-94d2-7edadb034768"
 migrations_dir = "drizzle"
