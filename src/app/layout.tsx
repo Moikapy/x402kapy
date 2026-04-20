@@ -45,7 +45,7 @@ export default function RootLayout({
               </Link>
               <a
                 href="/api/x402/discover"
-                className="ml-2 inline-flex items-center rounded border border-border px-3 py-1 font-mono text-[11px] text-muted-foreground no-underline hover:border-[var(--kapy-gold)] hover:text-[var(--kapy-gold)] transition-colors"
+                className="ml-2 inline-flex items-center rounded border border-border px-3 py-1 font-mono text-[11px] text-muted-foreground no-underline hover:border-[var(--kapy-purple)] hover:text-[var(--kapy-purple)] transition-colors"
               >
                 /discover
               </a>

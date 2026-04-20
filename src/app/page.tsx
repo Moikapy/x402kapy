@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -8,8 +7,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -32,19 +29,13 @@ export default function Home() {
         <div className="mt-8 flex gap-3">
           <Link
             href="/explore"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "font-mono text-xs uppercase"
-            )}
+            className="inline-flex h-9 items-center justify-center rounded-md bg-[var(--kapy-gold)] px-4 font-mono text-xs font-bold uppercase text-white no-underline hover:bg-[var(--kapy-gold)]/90"
           >
             Explore Services →
           </Link>
           <Link
             href="/list"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "font-mono text-xs uppercase border-[var(--kapy-gold)]/40 text-[var(--kapy-gold)] hover:bg-[var(--kapy-gold)]/10 hover:text-[var(--kapy-gold)]"
-            )}
+            className="inline-flex h-9 items-center justify-center rounded-md border border-[var(--kapy-gold)]/40 px-4 font-mono text-xs font-medium uppercase text-[var(--kapy-gold)] no-underline hover:bg-[var(--kapy-gold)]/10"
           >
             List Service
           </Link>

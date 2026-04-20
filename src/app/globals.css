@@ -14,8 +14,8 @@
   --popover: oklch(0.155 0 0);
   --popover-foreground: oklch(0.93 0 0);
 
-  /* Primary = kapy-gold (brand accent) */
-  --primary: oklch(0.76 0.16 75);
+  /* Primary = bright white for buttons (high contrast on dark) */
+  --primary: oklch(0.93 0 0);
   --primary-foreground: oklch(0.13 0 0);
 
   /* Secondary surfaces */
@@ -88,7 +88,7 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-a {
+a:not([class]) {
   color: var(--kapy-gold);
   text-decoration: none;
 }

@@ -37,7 +37,7 @@ async function getServices(searchParams: URLSearchParams) {
 }
 
 const categories = [
-  { value: "", label: "All Categories" },
+  { value: "", label: "All" },
   { value: "api", label: "API" },
   { value: "ai", label: "AI / ML" },
   { value: "data", label: "Data" },
@@ -63,7 +63,7 @@ export default async function ExplorePage({
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
-      <h1 className="mb-8 text-3xl font-bold">Explore Services</h1>
+      <h1 className="mb-8 text-2xl font-bold tracking-tight">Explore Services</h1>
 
       {/* Filters */}
       <form className="mb-8 flex flex-wrap items-center gap-3" action="/explore">
@@ -71,10 +71,10 @@ export default async function ExplorePage({
           name="q"
           defaultValue={params.q ?? ""}
           placeholder="Search name, description, tags..."
-          className="max-w-xs flex-1"
+          className="max-w-xs flex-1 font-mono text-sm"
         />
         <Select name="category" defaultValue={params.category ?? ""}>
-          <SelectTrigger className="w-[160px]">
+          <SelectTrigger className="w-[150px] font-mono text-xs">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -86,25 +86,25 @@ export default async function ExplorePage({
           </SelectContent>
         </Select>
         <Select name="token" defaultValue={params.token ?? ""}>
-          <SelectTrigger className="w-[140px]">
+          <SelectTrigger className="w-[130px] font-mono text-xs">
             <SelectValue placeholder="Token" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="_all">Any token</SelectItem>
+            <SelectItem value="_all">Any</SelectItem>
             <SelectItem value="kapy">KAPY</SelectItem>
             <SelectItem value="usdc">USDC</SelectItem>
           </SelectContent>
         </Select>
-        <Button type="submit">Search</Button>
+        <Button type="submit" className="font-mono text-xs">Search</Button>
       </form>
 
       {/* Results */}
       {!services.length ? (
         <Card>
-          <CardContent className="py-12 text-center">
-            <p className="text-muted-foreground">
+          <CardContent className="py-16 text-center">
+            <p className="font-mono text-sm text-muted-foreground">
               No services found.{" "}
-              <Link href="/list" className="text-primary hover:underline">
+              <Link href="/list" className="text-[var(--kapy-gold)] hover:underline">
                 Be the first to list one →
               </Link>
             </p>
@@ -118,26 +118,26 @@ export default async function ExplorePage({
               href={`/service/${s.id}`}
               className="group no-underline"
             >
-              <Card className="h-full transition-colors group-hover:border-primary/50">
-                <CardHeader>
+              <Card className="h-full transition-colors group-hover:border-[var(--kapy-gold)]/40">
+                <CardHeader className="pb-2">
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-base group-hover:text-primary">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-[var(--kapy-gold)] transition-colors">
                       {s.name}
-                    </CardTitle>
-                    <Badge variant="secondary" className="shrink-0">
+                    </h3>
+                    <Badge variant="secondary" className="shrink-0 font-mono text-[10px]">
                       {s.category}
                     </Badge>
                   </div>
-                  <CardDescription className="line-clamp-2">
+                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                     {s.description}
-                  </CardDescription>
+                  </p>
                 </CardHeader>
                 <CardContent>
                   <div className="mb-2 flex flex-wrap gap-1.5">
                     {s.kapyPrice && (
                       <Badge
                         variant="outline"
-                        className="border-[var(--kapy-gold)]/50 text-[var(--kapy-gold)]"
+                        className="border-[var(--kapy-gold)]/40 text-[var(--kapy-gold)] font-mono text-[10px]"
                       >
                         🪙 KAPY
                       </Badge>
@@ -145,15 +145,15 @@ export default async function ExplorePage({
                     {s.usdcPrice && (
                       <Badge
                         variant="outline"
-                        className="border-[var(--kapy-blue)]/50 text-[var(--kapy-blue)]"
+                        className="border-[var(--kapy-blue)]/40 text-[var(--kapy-blue)] font-mono text-[10px]"
                       >
                         💵 USDC
                       </Badge>
                     )}
                   </div>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {s.method} {s.endpoint?.slice(0, 40)}
-                    {s.endpoint?.length > 40 ? "…" : ""}
+                  <p className="font-mono text-[11px] text-muted-foreground">
+                    {s.method} {s.endpoint?.slice(0, 36)}
+                    {s.endpoint?.length > 36 ? "…" : ""}
                   </p>
                 </CardContent>
               </Card>
