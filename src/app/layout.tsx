@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: "x402kapy — KAPY-Powered API Marketplace",
@@ -22,9 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body>
-        <nav className="border-b border-[var(--kapy-border)] px-6 py-4">
+    <html lang="en" className="dark">
+      <body className="min-h-screen bg-background text-foreground antialiased">
+        <nav className="border-b border-border px-6 py-4">
           <div className="mx-auto flex max-w-6xl items-center justify-between">
             <a href="/" className="flex items-center gap-2 no-underline">
               <span className="text-2xl">🐉</span>
@@ -32,21 +28,33 @@ export default function RootLayout({
                 x402kapy
               </span>
             </a>
-            <div className="flex items-center gap-6 text-sm">
-              <a href="/explore" className="text-[var(--kapy-muted)] hover:text-white no-underline">
+            <div className="flex items-center gap-4">
+              <a
+                href="/explore"
+                className="text-sm text-muted-foreground no-underline hover:text-foreground"
+              >
                 Explore
               </a>
-              <a href="/list" className="text-[var(--kapy-muted)] hover:text-white no-underline">
+              <a
+                href="/list"
+                className="text-sm text-muted-foreground no-underline hover:text-foreground"
+              >
                 List Service
+              </a>
+              <a
+                href="/api/x402/discover"
+                className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground no-underline hover:bg-primary/90"
+              >
+                /discover
               </a>
             </div>
           </div>
         </nav>
         <main>{children}</main>
-        <footer className="border-t border-[var(--kapy-border)] px-6 py-8 text-center text-xs text-[var(--kapy-muted)]">
+        <footer className="border-t border-border px-6 py-8 text-center text-xs text-muted-foreground">
           <p>
             x402kapy — powered by{" "}
-            <a href="https://x402.org" target="_blank" className="text-[var(--kapy-accent)]">
+            <a href="https://x402.org" target="_blank" className="text-primary">
               x402 protocol
             </a>{" "}
             &{" "}

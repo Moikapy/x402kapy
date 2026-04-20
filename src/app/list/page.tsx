@@ -1,6 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { CATEGORIES } from "@/lib/tokens";
 
 export default function ListPage() {
@@ -22,16 +42,18 @@ export default function ListPage() {
       mimeType: fd.get("mimeType") as string,
       payTo: fd.get("payTo") as string,
       network: "eip155:8453",
-      kapyPrice: fd.get("kapyPrice") as string || null,
-      usdcPrice: fd.get("usdcPrice") as string || null,
+      kapyPrice: (fd.get("kapyPrice") as string) || null,
+      usdcPrice: (fd.get("usdcPrice") as string) || null,
       acceptsTokens: [
         fd.get("kapyPrice") ? "kapy" : "",
         fd.get("usdcPrice") ? "usdc" : "",
-      ].filter(Boolean).join(",") || "kapy,usdc",
-      homepage: fd.get("homepage") as string || null,
-      author: fd.get("author") as string || null,
-      authorAddress: fd.get("authorAddress") as string || null,
-      tags: fd.get("tags") as string || null,
+      ]
+        .filter(Boolean)
+        .join(",") || "kapy,usdc",
+      homepage: (fd.get("homepage") as string) || null,
+      author: (fd.get("author") as string) || null,
+      authorAddress: (fd.get("authorAddress") as string) || null,
+      tags: (fd.get("tags") as string) || null,
     };
 
     try {
@@ -42,164 +64,194 @@ export default function ListPage() {
       });
       const data = (await res.json()) as { id?: string; error?: string };
       setResult(data);
-    } catch (err) {
+    } catch {
       setResult({ error: "Request failed" });
     } finally {
       setSubmitting(false);
     }
   }
 
-  const inputCls =
-    "w-full rounded-lg border border-[var(--kapy-border)] bg-[var(--kapy-dark)] px-4 py-2 text-sm text-white placeholder:text-[var(--kapy-muted)] focus:border-[var(--kapy-accent)] focus:outline-none";
-  const labelCls = "mb-1 block text-xs font-medium text-[var(--kapy-muted)]";
-
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
       <h1 className="mb-2 text-3xl font-bold">List Your Service</h1>
-      <p className="mb-8 text-sm text-[var(--kapy-muted)]">
+      <p className="mb-8 text-sm text-muted-foreground">
         Register your x402-protected API endpoint. Buyers and AI agents will
-        discover it via <code className="text-[var(--kapy-accent)]">/discover</code>.
+        discover it via <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-primary">/discover</code>.
       </p>
 
       {result?.id && (
-        <div className="mb-6 rounded-lg border border-[var(--kapy-green)] bg-[var(--kapy-dark)] p-4 text-sm">
-          ✅ Service created!{" "}
-          <a href={`/service/${result.id}`} className="text-[var(--kapy-accent)]">
-            View listing →
-          </a>
-        </div>
+        <Card className="mb-6 border-green-500/50">
+          <CardContent className="pt-6">
+            ✅ Service created!{" "}
+            <a href={`/service/${result.id}`} className="text-primary hover:underline">
+              View listing →
+            </a>
+          </CardContent>
+        </Card>
       )}
       {result?.error && (
-        <div className="mb-6 rounded-lg border border-red-500 bg-[var(--kapy-dark)] p-4 text-sm text-red-400">
-          ❌ {result.error}
-        </div>
+        <Card className="mb-6 border-destructive/50">
+          <CardContent className="pt-6 text-destructive">
+            ❌ {result.error}
+          </CardContent>
+        </Card>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* Required fields */}
-        <div>
-          <label className={labelCls}>Service Name *</label>
-          <input name="name" required placeholder="My Premium API" className={inputCls} />
-        </div>
-        <div>
-          <label className={labelCls}>Description *</label>
-          <textarea
-            name="description"
-            required
-            rows={3}
-            placeholder="What does your API do? What does the buyer get?"
-            className={inputCls}
-          />
-        </div>
-        <div>
-          <label className={labelCls}>Endpoint URL *</label>
-          <input
-            name="endpoint"
-            required
-            placeholder="https://api.example.com/x402/data"
-            className={inputCls}
-          />
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <label className={labelCls}>HTTP Method</label>
-            <select name="method" className={inputCls}>
-              <option>GET</option>
-              <option>POST</option>
-              <option>PUT</option>
-              <option>PATCH</option>
-              <option>DELETE</option>
-            </select>
-          </div>
-          <div>
-            <label className={labelCls}>Category</label>
-            <select name="category" className={inputCls}>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Service Info</CardTitle>
+            <CardDescription>Basic details about your API</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Service Name *</Label>
+              <Input id="name" name="name" required placeholder="My Premium API" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="description">Description *</Label>
+              <Textarea
+                id="description"
+                name="description"
+                required
+                rows={3}
+                placeholder="What does your API do? What does the buyer get?"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="endpoint">Endpoint URL *</Label>
+              <Input
+                id="endpoint"
+                name="endpoint"
+                required
+                placeholder="https://api.example.com/x402/data"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="method">HTTP Method</Label>
+                <Select name="method" defaultValue="GET">
+                  <SelectTrigger id="method">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="GET">GET</SelectItem>
+                    <SelectItem value="POST">POST</SelectItem>
+                    <SelectItem value="PUT">PUT</SelectItem>
+                    <SelectItem value="PATCH">PATCH</SelectItem>
+                    <SelectItem value="DELETE">DELETE</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="category">Category</Label>
+                <Select name="category" defaultValue="api">
+                  <SelectTrigger id="category">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map((c) => (
+                      <SelectItem key={c} value={c}>
+                        {c}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Payment config */}
-        <div className="rounded-lg border border-[var(--kapy-border)] bg-[var(--kapy-card)] p-4">
-          <h3 className="mb-3 text-sm font-bold">Payment Configuration</h3>
-          <div className="mb-4">
-            <label className={labelCls}>Receiving Wallet Address *</label>
-            <input
-              name="payTo"
-              required
-              placeholder="0xc406fFf2Ce8b5dce517d03cd3531960eb2F6110d"
-              className={inputCls}
-            />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <label className={labelCls}>🪙 KAPY Price (atomic units, 18 decimals)</label>
-              <input
-                name="kapyPrice"
-                placeholder="1000000000000000000 = 1 KAPY"
-                className={inputCls}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Payment Configuration</CardTitle>
+            <CardDescription>
+              Set your KAPY and/or USDC pricing. At least one is required.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="payTo">Receiving Wallet Address *</Label>
+              <Input
+                id="payTo"
+                name="payTo"
+                required
+                placeholder="0xc406fFf2Ce8b5dce517d03cd3531960eb2F6110d"
               />
-              <p className="mt-1 text-xs text-[var(--kapy-muted)]">
-               Leave blank to not accept KAPY
-              </p>
             </div>
-            <div>
-              <label className={labelCls}>💵 USDC Price</label>
-              <input
-                name="usdcPrice"
-                placeholder="$0.01 or 10000 (6 decimals)"
-                className={inputCls}
-              />
-              <p className="mt-1 text-xs text-[var(--kapy-muted)]">
-                Use $ prefix for dollar amounts
-              </p>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="kapyPrice">
+                  <Badge variant="outline" className="border-[var(--kapy-gold)]/50 text-[var(--kapy-gold)] mr-1">
+                    🪙 KAPY
+                  </Badge>
+                  Price
+                </Label>
+                <Input
+                  id="kapyPrice"
+                  name="kapyPrice"
+                  placeholder="1000000000000000000 = 1 KAPY"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Atomic units (18 decimals). Leave blank to skip.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="usdcPrice">
+                  <Badge variant="outline" className="border-[var(--kapy-blue)]/50 text-[var(--kapy-blue)] mr-1">
+                    💵 USDC
+                  </Badge>
+                  Price
+                </Label>
+                <Input
+                  id="usdcPrice"
+                  name="usdcPrice"
+                  placeholder="$0.01 or 10000 (6 decimals)"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Use $ prefix for dollar amounts.
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         {/* Optional metadata */}
-        <details className="rounded-lg border border-[var(--kapy-border)] bg-[var(--kapy-card)]">
-          <summary className="cursor-pointer p-4 text-sm font-bold">
-            Optional Metadata
-          </summary>
-          <div className="space-y-4 p-4 pt-0">
-            <div>
-              <label className={labelCls}>MIME Type</label>
-              <input name="mimeType" defaultValue="application/json" className={inputCls} />
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Optional Metadata</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="mimeType">MIME Type</Label>
+              <Input id="mimeType" name="mimeType" defaultValue="application/json" />
             </div>
-            <div>
-              <label className={labelCls}>Homepage</label>
-              <input name="homepage" placeholder="https://example.com" className={inputCls} />
+            <div className="space-y-2">
+              <Label htmlFor="homepage">Homepage</Label>
+              <Input id="homepage" name="homepage" placeholder="https://example.com" />
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className={labelCls}>Author Name</label>
-                <input name="author" placeholder="Your name" className={inputCls} />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="author">Author Name</Label>
+                <Input id="author" name="author" placeholder="Your name" />
               </div>
-              <div>
-                <label className={labelCls}>Author Wallet</label>
-                <input name="authorAddress" placeholder="0x..." className={inputCls} />
+              <div className="space-y-2">
+                <Label htmlFor="authorAddress">Author Wallet</Label>
+                <Input id="authorAddress" name="authorAddress" placeholder="0x..." />
               </div>
             </div>
-            <div>
-              <label className={labelCls}>Tags (comma separated)</label>
-              <input name="tags" placeholder="ai, weather, data" className={inputCls} />
+            <div className="space-y-2">
+              <Label htmlFor="tags">Tags (comma separated)</Label>
+              <Input id="tags" name="tags" placeholder="ai, weather, data" />
             </div>
-          </div>
-        </details>
+          </CardContent>
+        </Card>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-[var(--kapy-accent)] px-6 py-3 text-sm font-bold text-white disabled:opacity-50"
-        >
+        <Button type="submit" className="w-full" size="lg" disabled={submitting}>
           {submitting ? "Submitting..." : "List Service 🚀"}
-        </button>
+        </Button>
       </form>
     </div>
   );
